@@ -1,9 +1,24 @@
-.venv/
-venv/
+# Python
 __pycache__/
 *.pyc
-node_modules/
+.venv/
+venv/
+
+# Build files
+build/
 dist/
-.env
-.pytest_cache/
+*.spec
+
+# IDE
+.vscode/
+
+# Temporary recordings
+live_voice.wav
+recorded_voice.wav
+
+# Logs and cache
 *.log
+.pytest_cache/
+
+# Local shortcuts
+*.lnk
