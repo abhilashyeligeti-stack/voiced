@@ -1,24 +1,48 @@
-# Python
-__pycache__/
-*.pyc
+
+# Python environments
 .venv/
 venv/
+env/
 
-# Build files
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Build output
 build/
 dist/
-*.spec
+*.egg-info/
 
-# IDE
+# IDE files
 .vscode/
+.idea/
 
-# Temporary recordings
+# Environment secrets
+.env
+.env.*
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Personal recordings
 live_voice.wav
 recorded_voice.wav
 
-# Logs and cache
-*.log
-.pytest_cache/
+# Local files
+VLC media player.lnk
+project_structure.txt
 
-# Local shortcuts
-*.lnk
+# Temporary audio
+*.temp.wav
+
+# Test and debug outputs
+debug/
+temp/

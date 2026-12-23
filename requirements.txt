@@ -1,0 +1,6 @@
+numpy
+librosa
+soundfile
+sounddevice
+torch
+scikit-learn
