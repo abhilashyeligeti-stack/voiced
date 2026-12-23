@@ -1,0 +1,5 @@
+print("================================")
+print("          VOICED AI")
+print("================================")
+print("Project started successfully!")
+print("AI-powered voice cloning detection system")

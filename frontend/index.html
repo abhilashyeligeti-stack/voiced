@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VOICED - AI Voice Security System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">V</div>
+
+                <div>
+                    <h1>VOICED</h1>
+                    <p>AI Voice Security</p>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span>SYSTEM ONLINE</span>
+            </div>
+
+            <nav class="navigation">
+
+                <button class="nav-item active" data-section="dashboard">
+                    <span>◈</span>
+                    Dashboard
+                </button>
+
+                <button class="nav-item" data-section="detection">
+                    <span>◉</span>
+                    Detection
+                </button>
+
+                <button class="nav-item" data-section="analytics">
+                    <span>▣</span>
+                    Analytics
+                </button>
+
+                <button class="nav-item" data-section="security">
+                    <span>◈</span>
+                    Security
+                </button>
+
+                <button class="nav-item" data-section="threats">
+                    <span>⚠</span>
+                    Threats
+                </button>
+
+                <button class="nav-item" data-section="attacks">
+                    <span>◇</span>
+                    Attack Tests
+                </button>
+
+                <button class="nav-item" data-section="history">
+                    <span>☷</span>
+                    History
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>VOICED v1.0</p>
+                <span>AI Voice Detection System</span>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <h2 id="page-title">Security Dashboard</h2>
+                    <p id="page-subtitle">
+                        Real-time AI voice detection and security intelligence
+                    </p>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="connection">
+                        <span class="status-dot"></span> Backend Connected
+                    </div>
+
+                    <button id="refresh-btn" class="refresh-btn">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="page-section active">
+
+                <div class="hero">
+
+                    <div>
+                        <span class="eyebrow">VOICE SECURITY CENTER</span>
+
+                        <h1>
+                            Detect
+                            <span>AI-generated voices</span> in real time.
+                        </h1>
+
+                        <p>
+                            VOICED uses a CNN-based audio intelligence system to analyze voice recordings and identify whether they are REAL or SYNTHETIC.
+                        </p>
+
+                        <button id="start-detection" class="primary-btn">
+                            <span>●</span>
+                            START VOICE DETECTION
+                        </button>
+                    </div>
+
+                    <div class="hero-visual">
+
+                        <div class="orb">
+
+                            <div class="orb-inner">
+                                <span>VOICE</span>
+                                <strong>AI</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-label">TOTAL EVENTS</div>
+                        <div id="total-events" class="stat-value">0</div>
+                        <div class="stat-description">
+                            Security events recorded
+                        </div>
+                    </div>
+
+                    <div class="stat-card real-card">
+                        <div class="stat-label">REAL VOICES</div>
+                        <div id="real-events" class="stat-value">0</div>
+                        <div class="stat-description">
+                            Human voice detections
+                        </div>
+                    </div>
+
+                    <div class="stat-card ai-card">
+                        <div class="stat-label">SYNTHETIC VOICES</div>
+                        <div id="synthetic-events" class="stat-value">0</div>
+                        <div class="stat-description">
+                            AI voice detections
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">AVERAGE CONFIDENCE</div>
+                        <div id="average-confidence" class="stat-value">
+                            0%
+                        </div>
+                        <div class="stat-description">
+                            Model confidence
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- CURRENT DETECTION -->
+
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">LATEST ANALYSIS</span>
+                        <h2>Current Detection</h2>
+                    </div>
+                </div>
+
+
+                <div class="detection-grid">
+
+                    <div class="detection-card">
+
+                        <div class="card-title">
+                            <span>Prediction</span>
+                        </div>
+
+                        <div id="current-prediction" class="prediction-value">
+                            WAITING
+                        </div>
+
+                        <p>
+                            Latest voice classification
+                        </p>
+
+                    </div>
+
+
+                    <div class="detection-card">
+
+                        <div class="card-title">
+                            <span>Confidence</span>
+                        </div>
+
+                        <div id="current-confidence" class="prediction-value">
+                            0%
+                        </div>
+
+                        <div class="progress">
+                            <div id="confidence-bar" class="progress-fill">
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detection-card">
+
+                        <div class="card-title">
+                            <span>Detection Risk</span>
+                        </div>
+
+                        <div id="current-risk" class="prediction-value">
+                            NORMAL
+                        </div>
+
+                        <p id="risk-description">
+                            No current security concern
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY OVERVIEW -->
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">SECURITY INTELLIGENCE</span>
+                        <h2>Threat Overview</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="security-grid">
+
+                    <div class="security-card">
+
+                        <span class="security-number" id="critical-events">
+                            0
+                        </span>
+
+                        <span class="security-label">
+                            Critical Events
+                        </span>
+
+                    </div>
+
+
+                    <div class="security-card">
+
+                        <span class="security-number" id="high-events">
+                            0
+                        </span>
+
+                        <span class="security-label">
+                            High Risk
+                        </span>
+
+                    </div>
+
+
+                    <div class="security-card">
+
+                        <span class="security-number" id="medium-events">
+                            0
+                        </span>
+
+                        <span class="security-label">
+                            Medium Risk
+                        </span>
+
+                    </div>
+
+
+                    <div class="security-card">
+
+                        <span class="security-number" id="ai-percentage">
+                            0%
+                        </span>
+
+                        <span class="security-label">
+                            Synthetic Percentage
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DETECTION SECTION -->
+
+            <section id="detection" class="page-section">
+
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">LIVE ANALYSIS</span>
+                        <h2>Voice Detection</h2>
+
+                        <p>
+                            Record a five-second voice sample and allow VOICED to classify it.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="large-detection-panel">
+
+                    <div class="microphone">
+
+                        <div class="mic-circle">
+                            🎙
+                        </div>
+
+                        <div id="recording-status">
+                            Ready to record
+                        </div>
+
+                    </div>
+
+
+                    <button id="detect-btn" class="primary-btn large-btn">
+
+                        ● START DETECTION
+
+                    </button>
+
+
+                    <div class="live-result">
+
+                        <div>
+                            <span>Prediction</span>
+                            <strong id="live-prediction">
+                                WAITING
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Confidence</span>
+                            <strong id="live-confidence">
+                                0%
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Risk</span>
+                            <strong id="live-risk">
+                                NORMAL
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS SECTION -->
+
+            <section id="analytics" class="page-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">SYSTEM ANALYTICS</span>
+                        <h2>Detection Analytics</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-grid">
+
+                    <div class="analytics-card">
+
+                        <h3>REAL vs SYNTHETIC</h3>
+
+                        <div class="bar-container">
+
+                            <div class="bar-label">
+                                <span>REAL</span>
+                                <strong id="real-percentage">
+                                    0%
+                                </strong>
+                            </div>
+
+                            <div class="bar">
+                                <div id="real-bar" class="bar-fill real-fill">
+                                </div>
+                            </div>
+
+
+                            <div class="bar-label">
+                                <span>SYNTHETIC</span>
+                                <strong id="synthetic-percentage">
+                                    0%
+                                </strong>
+                            </div>
+
+                            <div class="bar">
+                                <div id="synthetic-bar" class="bar-fill synthetic-fill">
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analytics-card">
+
+                        <h3>CONFIDENCE</h3>
+
+                        <div class="confidence-stat">
+
+                            <span>Average</span>
+
+                            <strong id="analytics-confidence">
+                                0%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECURITY SECTION -->
+
+            <section id="security" class="page-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">SECURITY ENGINE</span>
+                        <h2>Security Intelligence</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="security-status-panel">
+
+                    <span class="status-label">
+                        CURRENT SECURITY STATUS
+                    </span>
+
+                    <h1 id="security-status">
+                        NORMAL
+                    </h1>
+
+                    <p id="security-recommendation">
+                        System operating normally.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- THREATS SECTION -->
+
+            <section id="threats" class="page-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">THREAT DETECTION</span>
+                        <h2>Threat Intelligence</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="threat-panel">
+
+                    <div class="threat-item">
+
+                        <span>
+                            High-confidence AI detections
+                        </span>
+
+                        <strong id="high-confidence-ai">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="threat-item">
+
+                        <span>
+                            Synthetic detections in latest events
+                        </span>
+
+                        <strong id="recent-synthetic">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="threat-item">
+
+                        <span>
+                            Critical security events
+                        </span>
+
+                        <strong id="threat-critical">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ATTACK TESTS -->
+
+            <section id="attacks" class="page-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">ROBUSTNESS</span>
+                        <h2>Attack Resistance</h2>
+
+                        <p>
+                            Controlled robustness testing performed against the VOICED model.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="attack-result">
+
+                    <div>
+
+                        <span>Attack Resistance</span>
+
+                        <strong id="attack-percentage">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Tests Passed</span>
+
+                        <strong id="attack-passed">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>Total Tests</span>
+
+                        <strong id="attack-total">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY -->
+
+            <section id="history" class="page-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">EVENT LOG</span>
+                        <h2>Security Event History</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>EVENT ID</th>
+                                <th>DATE</th>
+                                <th>TIME</th>
+                                <th>PREDICTION</th>
+                                <th>CONFIDENCE</th>
+                                <th>RISK</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="history-table">
+
+                            <tr>
+
+                                <td colspan="6">
+                                    Loading event history...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
